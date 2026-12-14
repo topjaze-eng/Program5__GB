@@ -1,3 +1,7 @@
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.Arrays;
+import java.util.Scanner; // I love importing things! What are tarrifs?
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -34,6 +38,32 @@ public class Library {
             this.books = new ArrayList<>(books);
         } else {
             this.books = new ArrayList<>();
+        }
+    }
+    /**
+     * Reads book data from the specified file and adds them to the library.
+     *
+     * @param filename The path or name of the file to read
+     */
+    public void loadBooks(String filename) {
+        try (Scanner fileScanner = new Scanner(new File(filename))) {
+            if (!fileScanner.hasNextLine()) {
+                return;
+            }
+            int count = Integer.parseInt(fileScanner.nextLine().trim());
+            for (int i = 0; i < count; i++) {
+                int id = Integer.parseInt(fileScanner.nextLine().trim());
+                String title = fileScanner.nextLine();
+                String author = fileScanner.nextLine();
+                String keywordLine = fileScanner.nextLine();
+
+                List<String> keywords = new ArrayList<>(
+                        Arrays.asList(keywordLine.split(",")));
+                Book book = new Book(id, title, author, keywords);
+                this.books.add(book);
+            }
+        } catch (FileNotFoundException e) {
+            System.out.println("File not found: " + filename);
         }
     }
 
@@ -99,6 +129,7 @@ public class Library {
         }
         return matches;
     }
+    
     /**
      * Returns a list of all books associated with the given keyword.
      *
