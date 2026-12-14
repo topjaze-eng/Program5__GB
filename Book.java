@@ -6,7 +6,7 @@ import java.util.List;
  * title, author, and associated keywords.
  *
  * @author Gage Boehmke
- * @email gdboehmke@mtu.edu
+ * @email gdboehmk@mtu.edu
  * @version 1.0023984752394857
  * @date 12/14/2026
  * Class: CS1121
