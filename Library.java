@@ -1,5 +1,7 @@
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * The Library class. Handles storage and retrieval of books.
@@ -66,5 +68,75 @@ public class Library {
             }
         }
         return null;
+    }
+    /**
+     * Returns a list of every unique keyword used across all books.
+     *
+     * @return A list of unique keywords
+     */
+    public List<String> getAllKeywords() {
+        Set<String> uniqueKeywords = new HashSet<>();
+        for (Book currentBook : this.books) {
+            uniqueKeywords.addAll(currentBook.getKeywords());
+        }
+        return new ArrayList<>(uniqueKeywords);
+    }
+    /**
+     * Returns a list of all books written by the specified author.
+     *
+     * @param author The author's full name (case-insensitive)
+     * @return A list of matching books
+     */
+    public List<Book> getAllBooksByAuthor(String author) {
+        List<Book> matches = new ArrayList<>();
+        if (author == null) {
+            return matches;
+        }
+        for (Book currentBook : this.books) {
+            if (currentBook.getAuthor().equalsIgnoreCase(author)) {
+                matches.add(currentBook);
+            }
+        }
+        return matches;
+    }
+    /**
+     * Returns a list of all books associated with the given keyword.
+     *
+     * @param keyword The keyword to search for (case-insensitive)
+     * @return A list of matching books
+     */
+    public List<Book> getAllBooksWithKeyword(String keyword) {
+        List<Book> matches = new ArrayList<>();
+        if (keyword == null) {
+            return matches;
+        }
+        for (Book currentBook : this.books) {
+            for (String kw : currentBook.getKeywords()) {
+                if (kw.equalsIgnoreCase(keyword)) {
+                    matches.add(currentBook);
+                    break;
+                }
+            }
+        }
+        return matches;
+    }
+    /**
+     * Returns a list of all books whose title contains the search term.
+     *
+     * @param title The search string to look for in titles (case-insensitive)
+     * @return A list of matching books
+     */
+    public List<Book> getAllBooksWithTitleLike(String title) {
+        List<Book> matches = new ArrayList<>();
+        if (title == null) {
+            return matches;
+        }
+        String searchLower = title.toLowerCase();
+        for (Book currentBook : this.books) {
+            if (currentBook.getTitle().toLowerCase().contains(searchLower)) {
+                matches.add(currentBook);
+            }
+        }
+        return matches;
     }
 }

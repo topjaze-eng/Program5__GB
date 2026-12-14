@@ -33,6 +33,10 @@ public class Main {
         Book found = lib.getBookById(2);
         System.out.println("Book ID 2 is: " + found.getTitle());
 
+        System.out.println("Keywords: " + lib.getAllKeywords());
+        System.out.println("Sci-Fi count: "
+                + lib.getAllBooksWithKeyword("science fiction").size());
+
         // 5. Test removeBook()
         lib.removeBook(b1);
         System.out.println("After removing book 1, total is: "
