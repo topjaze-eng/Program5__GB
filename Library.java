@@ -11,7 +11,7 @@ import java.util.Set;
  * The Library class. Handles storage and retrieval of books.
  *
  * @author Gage Boehmke
- * @email gboehmke@mtu.edu
+ * @email gdboehmke@mtu.edu
  * @version 1.00458928475
  * @date 12/14/2026
  *       Class: CS1121
